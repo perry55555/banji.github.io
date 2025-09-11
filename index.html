@@ -73,6 +73,7 @@
             { filename: '黄文豪.mp4' },
             { filename: '李厚衡.mp4' },
             { filename: '李明珠.mp4' },
+            { filename: '李琦.mp4' },
             { filename: '李云淦.mp4' },
             { filename: '刘哲.mp4' },
             { filename: '陆俊.mp4' },
@@ -81,6 +82,7 @@
             { filename: '唐爱林.mp4' },
             { filename: '王汉纬.mp4' },
             { filename: '王文杰.mp4' },
+            { filename: '王蔚.mp4' },
             { filename: '杨友兆.mp4' }
         ];
 
@@ -94,7 +96,7 @@
             // 创建视频元素
             const videoElement = document.createElement('video');
             videoElement.controls = true;
-            videoElement.poster = video.filename.replace('.mp4', '.jpg'); // 使用同名jpg文件作为封面
+            // 不设置poster属性，使用视频第一帧作为封面
             videoElement.style.cursor = 'pointer'; // 鼠标悬停时显示手型光标
             
             // 添加点击事件监听器
@@ -107,7 +109,7 @@
             });
             
             const source = document.createElement('source');
-            source.src = video.filename;
+            source.src = 'videos/' + video.filename;
             source.type = 'video/mp4';
             videoElement.appendChild(source);
             
